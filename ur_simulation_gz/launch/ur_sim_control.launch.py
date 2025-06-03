@@ -65,6 +65,8 @@ def launch_setup(context, *args, **kwargs):
     launch_rviz = LaunchConfiguration("launch_rviz")
     gazebo_gui = LaunchConfiguration("gazebo_gui")
     world_file = LaunchConfiguration("world_file")
+    eye_in_hand = LaunchConfiguration("eye_in_hand")
+    eye_to_hand = LaunchConfiguration("eye_to_hand")
 
     initial_joint_controllers = PathJoinSubstitution(
         [FindPackageShare(runtime_config_package), "config", controllers_file]
@@ -101,6 +103,12 @@ def launch_setup(context, *args, **kwargs):
             prefix,
             " ",
             "sim_ignition:=true",
+            " ",
+            "eye_in_hand:=",
+            eye_in_hand,
+            " ",
+            "eye_to_hand:=",
+            eye_to_hand,
             " ",
             "simulation_controllers:=",
             initial_joint_controllers,
@@ -322,5 +330,18 @@ def generate_launch_description():
             description="Gazebo world file (absolute path or filename from the gazebosim worlds collection) containing a custom world.",
         )
     )
-
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "eye_in_hand",
+            default_value='false',
+            description="calibration eye in hand in simulation.",
+        )
+    )
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "eye_to_hand",
+            default_value='false',
+            description="calibration eye to hand in simulation.",
+        )
+    )
     return LaunchDescription(declared_arguments + [OpaqueFunction(function=launch_setup)])
